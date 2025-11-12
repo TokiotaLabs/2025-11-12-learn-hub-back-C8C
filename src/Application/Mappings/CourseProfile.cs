@@ -10,6 +10,7 @@ public class CourseProfile : Profile
     public CourseProfile()
     {
         CreateMap<Course, CourseDto>();
+        CreateMap<Course, PopularCourseDto>();
 
         CreateMap<CreateCourseCommand, Course>();
         CreateMap<UpdateCourseCommand, Course>();

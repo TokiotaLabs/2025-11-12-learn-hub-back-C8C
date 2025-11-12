@@ -118,5 +118,22 @@ namespace LearnHub.Back.Api.Controllers
             await _mediator.Send(new DeleteCourseCommand { Id = id });
             return NoContent();
         }
+
+        /// <summary>
+        /// Gets the most demanded courses based on approved enrollments
+        /// </summary>
+        /// <param name="top">Number of top courses to return (default: 10)</param>
+        /// <returns>List of most demanded courses with enrollment count</returns>
+        /// <response code="200">Returns the list of most demanded courses</response>
+        [HttpGet("most-demanded")]
+        [SwaggerOperation(
+            Summary = "Gets most demanded courses",
+            Description = "Retrieves the top courses ordered by number of approved enrollments")]
+        [ProducesResponseType(typeof(List<PopularCourseDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<PopularCourseDto>>> GetMostDemanded([FromQuery] int top = 10)
+        {
+            var result = await _mediator.Send(new GetMostDemandedCoursesQuery { TopCount = top });
+            return Ok(result);
+        }
     }
 }
